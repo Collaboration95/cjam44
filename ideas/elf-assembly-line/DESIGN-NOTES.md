@@ -13,6 +13,15 @@ Decisions carried over from the earlier design conversation, plus what the proto
 - Dialogue: flat character cutouts that pop in like paper puppets. No fully rendered characters.
 - Prototype uses the same **2:1 isometric** grid as the PtDesigns CC0 pack, so their Toymaker's Workshop props can replace placeholder shapes 1:1.
 
+## Talking to the player (mentor dialog)
+
+Reference: [`design/references/coc-mentor-dialog.png`](../../design/references/coc-mentor-dialog.png), a mobile base-builder tutorial advisor.
+
+- A **large flat cutout** of the mentor rises from the **lower-left**, about 60% of screen height, over the live scene (not a full-screen dialog).
+- A **white speech bubble** with a dark outline and **bold dark text** sits beside the face, tail pointing at the mentor.
+- The scene dims slightly, and the toolbox and Run button hide while the mentor talks. Tap the bubble to advance.
+- All characters are original (Tinsel the head elf); we borrow only the layout.
+
 ## Onboarding (Level 1)
 
 - Mentor welcomes you, explains the job in ≤ 2 lines, hands over control.
