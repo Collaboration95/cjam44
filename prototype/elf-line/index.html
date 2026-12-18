@@ -77,11 +77,11 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.55;
 .card.wiggle{animation:wiggle 1s ease-in-out infinite}
 @keyframes wiggle{0%,100%{transform:none}20%{transform:rotate(-7deg) translateY(-4px)}40%{transform:rotate(6deg) translateY(-4px)}60%{transform:none}}
 
-.run{right:max(12px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));width:164px;height:76px;border:0;padding:0 0 6px;cursor:pointer;
-  background:url(assets/ui/btn-run.png) center/100% 100% no-repeat;image-rendering:pixelated;color:#fff;font:700 26px var(--pix);letter-spacing:2px;text-shadow:2px 2px 0 #0c3b17}
-.run:active:not(:disabled){background-image:url(assets/ui/btn-run-pressed.png);padding-top:4px}
-.run:disabled{background-image:url(assets/ui/btn-run-disabled.png);color:#ddd;text-shadow:2px 2px 0 #555;cursor:not-allowed}
-.run.pulse{animation:bob .9s ease-in-out infinite;filter:drop-shadow(0 0 8px var(--gold))}
+.live{right:max(12px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));font:700 15px var(--pix);color:#fff;cursor:pointer;
+  background:#20652C;border:3px solid #0c3b17;border-radius:999px;padding:7px 14px;box-shadow:0 3px 0 #0c3b17;letter-spacing:1px}
+.live i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff5a6a;margin-right:4px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.2}}
+.live.paused{background:#6b5a45;border-color:#3d3226;box-shadow:0 3px 0 #3d3226}
 
 /* mentor: big pixel cutout, lower-left, bubble beside the face (CoC-style tutorial advisor) */
 .mentor{left:0;bottom:0;height:62%;display:flex;align-items:flex-start;z-index:8;pointer-events:none;transform:translateY(110%);transition:transform .4s cubic-bezier(.3,1.5,.5,1)}
@@ -95,9 +95,9 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.55;
 .bubble::before{content:"";position:absolute;left:-30px;top:14px;width:0;height:0;border:10px solid transparent;border-right:18px solid #2a160c}
 .bubble b.who{display:block;font-size:12px;color:var(--red);letter-spacing:1px}
 .bubble .next{display:block;text-align:right;font-size:13px;color:var(--pine);font-weight:700}
-.stage.talking .toolbox,.stage.talking .run{opacity:0;pointer-events:none}
+.stage.talking .toolbox,.stage.talking .live{opacity:0;pointer-events:none}
 .stage.talking canvas{filter:brightness(.7)}
-.toolbox,.run,canvas{transition:opacity .2s,filter .3s}
+.toolbox,.live,canvas{transition:opacity .2s,filter .3s}
 
 /* parchment */
 .modal{position:absolute;inset:0;z-index:9;display:none;place-items:center;background:#0007}
@@ -138,7 +138,6 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.55;
 @media (max-height:430px){
   .tbtn{width:56px;height:56px}
   .card{width:48px}.card img{width:34px;height:34px}.card .nm{font-size:11px}
-  .run{width:124px;height:58px;font-size:20px}
   .goalchip{font-size:13px}
   .parchbtn{width:42px;height:42px}
 }
@@ -152,14 +151,14 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.55;
 
     <div class="stage" id="stage">
       <canvas id="cv"></canvas>
-      <div class="hud goalchip">Get this toy into the sleigh</div>
+      <div class="hud goalchip" id="goalchip">Gifts in the sleigh: 0/3</div>
       <button class="hud parchbtn" id="parchbtn" title="Santa's recipe"><img src="assets/ui/parchment-9slice.png" alt=""></button>
 
       <div class="hud toolbox" id="toolbox">
         <button class="tbtn" id="tbtn" title="Stations"><img id="tbimg" src="assets/ui/toolbox-closed.png" alt="Toolbox"></button>
         <div class="palette" id="palette"></div>
       </div>
-      <button class="hud run" id="run" disabled>RUN ▶</button>
+      <button class="hud live" id="live" title="Pause / resume the line"><i></i> LIVE</button>
 
       <div class="hud mentor" id="mentor">
         <img id="tinsel" src="assets/characters/tinsel-happy.png" alt="Tinsel">
@@ -169,11 +168,11 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.55;
       <div class="modal" id="modal">
         <div class="parch">
           <h2>Santa's Order</h2>
-          <div class="ord">1 × toy train → the sleigh</div>
+          <div class="ord">3 × toy train → the sleigh</div>
           <ol>
-            <li><img src="assets/ui/icon-build.png" alt="">1. Build</li>
-            <li><img src="assets/ui/icon-paint.png" alt="">2. Paint</li>
-            <li><img src="assets/ui/icon-wrap.png" alt="">3. Wrap</li>
+            <li><img data-icon="build" src="assets/ui/icon-build.png" alt="">1. Build</li>
+            <li><img data-icon="paint" src="assets/ui/icon-paint.png" alt="">2. Paint</li>
+            <li><img data-icon="wrap" src="assets/ui/icon-wrap.png" alt="">3. Wrap</li>
           </ol>
           <button class="x" id="modalx">Got it</button>
         </div>
@@ -181,8 +180,8 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.55;
 
       <div class="win" id="win">
         <div class="panel">
-          <h2>Toy delivered!</h2>
-          <p>Level 1 complete · <b id="winruns"></b></p>
+          <h2>Order complete!</h2>
+          <p>Level 1 complete · 3 gifts in the sleigh</p>
           <button id="replay">↺ Replay</button><button class="ghost" disabled>Level 2 soon</button>
         </div>
       </div>
@@ -191,17 +190,17 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.55;
 
   <aside class="tip">
     <h3>Goal</h3>
-    <div class="goal">Get this toy into the sleigh</div>
+    <div class="goal">Get 3 gifts into the sleigh</div>
     <h3>Now</h3>
     <div class="now" id="now">…</div>
     <ul id="checklist">
       <li data-k="toolbox">Open the toolbox</li>
       <li data-k="placed">Place 3 stations</li>
-      <li data-k="ran">Run the line</li>
-      <li data-k="won">Toy in the sleigh</li>
+      <li data-k="first">First gift in the sleigh</li>
+      <li data-k="won">3 gifts delivered</li>
     </ul>
     <button id="tipparch">Santa's recipe</button>
-    <div class="meta">Runs: <b id="runs">0</b> · Level 1: First Toy</div>
+    <div class="meta">Delivered <b id="dlv">0</b> · Sent back <b id="rej">0</b> · Level 1</div>
   </aside>
 </div>
 
@@ -217,220 +216,207 @@ function setView(v){app.className='app '+v+(v==='phone'&&!realPhone?' mock':'');
 setView(params.get('view')||(realPhone?'phone':'desktop'));
 document.querySelectorAll('#viewtoggle button').forEach(b=>b.onclick=()=>{const u=new URL(location);u.searchParams.set('view',b.dataset.v);history.replaceState(null,'',u);setView(b.dataset.v);});
 
-/* ================= sprites ================= */
-const IMG={}, files={
-  floor:'room/floor-plank-tile',wall:'room/wall-log-tile',window:'room/window-snowy',tree:'room/christmas-tree',fire1:'room/fireplace-fire-1',fire2:'room/fireplace-fire-2',
-  desk:'room/santa-desk',deskHi:'room/santa-desk-highlight',rug:'room/rug',wreath:'room/wreath',giftPile:'room/gift-pile',
-  hopIdle:'line/log-hopper-idle',hopDisp:'line/log-hopper-dispensing',conv1:'line/conveyor-1',conv2:'line/conveyor-2',conv3:'line/conveyor-3',
-  splat:'stations/paint-splat',log:'toys/raw-log',trainWood:'toys/train-wood',trainPaint:'toys/train-painted',gift:'toys/gift',giftTag:'toys/gift-tagged',wrapLog:'toys/wrapped-log',
-  sleigh0:'characters/santa-sleigh-empty',sleigh1:'characters/santa-sleigh-half',sleigh2:'characters/santa-sleigh-full',
-};
-['build','paint','wrap','tag'].forEach(k=>['idle','work-1','work-2','blocked'].forEach(s=>files[`${k}-${s}`]=`stations/${k}-${s}`));
-let loaded=0; const total=Object.keys(files).length;
-for(const [k,f] of Object.entries(files)){const i=new Image();i.onload=()=>loaded++;i.src=`assets/${f}.png`;IMG[k]=i;}
+/* ================= art sets: canonical sprite names → files =================
+   ?set=b-pixel (default, tiled room) or ?set=v3-paper-hd / v3-popup / v3-pixel-hd (room plate + manifest layout) */
+const SET=params.get('set')||'b-pixel';
+const BPIX={ 'hopper-idle':'line/log-hopper-idle','hopper-dispense':'line/log-hopper-dispensing','hopper-jammed':'line/log-hopper-jammed',
+  'log':'toys/raw-log','train-plain':'toys/train-wood','train-painted':'toys/train-painted','sleigh-empty':'characters/santa-sleigh-empty',
+  'sleigh-half':'characters/santa-sleigh-half','sleigh-full':'characters/santa-sleigh-full'};
+const folderOf=n=>/^(hopper|conveyor)/.test(n)?'line':/^(build|paint|wrap|tag)-/.test(n)?'stations':/^(tinsel|sleigh)/.test(n)?'characters':/^icon-/.test(n)?'ui':n==='room-plate'?'room':'toys';
+const DIR=SET==='b-pixel'?'assets':`assets-${SET}`;
+const path=n=>SET==='b-pixel'?`assets/${BPIX[n]||folderOf(n)+'/'+n}.png`:`${DIR}/${folderOf(n)}/${n}.png`;
+const IMG={};const img=n=>{if(!IMG[n]){const i=new Image();i.src=path(n);IMG[n]=i;}return IMG[n];};
+const ROOM={};['floor-plank-tile','wall-log-tile','window-snowy','christmas-tree','fireplace-fire-1','fireplace-fire-2','santa-desk','santa-desk-highlight','rug','wreath','gift-pile']
+  .forEach(n=>{const i=new Image();i.src=`assets/room/${n}.png`;ROOM[n]=i;});
 
-/* ================= world (front-facing 3/4 view, px = sprite px) ================= */
-const WW=1180, WH=560, WALL_Y=215, LY=440;          // world size, wall/floor seam, line baseline (bench bottoms)
-const HOP=95, SPOTS=[310,570,830], SLEIGH=1078;
-const TOP=54;                                       // bench counter height above LY (toy sits here)
-const BELT=12;                                      // conveyor sprite bottom above LY
-const TOY_S=1.7;
+/* ================= toys are data: Paint / Wrap / Tag are generic, Build makes the order's toy ================= */
+const ORDER={toy:'train',goal:3};
 const ST={build:{name:'Build'},paint:{name:'Paint'},wrap:{name:'Wrap'}};
-const S={phase:'intro',spots:[null,null,null],bench:[0,0,0],runs:0,toolbox:false,ran:false,toy:null,steps:[],stepT:0,
-  bubbles:[],parts:[],drag:null,hover:-1,pointParch:false,failed:0,sleigh:0,t:0,working:-1,blocked:-1,dispensing:false};
+function toyName(t){const s=t.st;if(s.wrapped)return s.built?'gift':'wrapped-log';if(!s.built)return 'log';return `${t.type}-${s.painted?'painted':'plain'}`;}
+
+/* ================= layout ================= */
+let L={WW:1180,WH:560,LY:440,nodes:[95,310,570,830,1078],counter:54,belt:12,toyS:1.7,sleighDy:18,plate:false,benchW:192};
+async function loadSet(){ if(SET==='b-pixel')return;
+  try{const m=await (await fetch(`${DIR}/manifest.json`)).json();const lo=m.layout||{};const x0=lo.line_x0??260,x1=lo.line_x1??1660;
+    L={WW:1920,WH:1080,LY:lo.line_y??800,nodes:[0,1,2,3,4].map(i=>x0+(x1-x0)*i/4),counter:lo.counter_from_bottom??90,belt:lo.belt_top_from_bottom??60,
+       toyS:1,sleighDy:10,plate:true,benchW:300};}catch(e){console.error('set load failed',e);}
+  document.getElementById('tinsel').src=path('tinsel-happy');document.querySelectorAll('.card img,.parch li img').forEach(i=>{const k=i.dataset.icon;if(k)i.src=path('icon-'+k);});resize();}
+
+const S={phase:'intro',paused:false,talking:false,spots:[null,null,null],bench:[0,0,0],toys:[],spawnT:1.5,delivered:0,rejected:0,
+  bubbles:[],parts:[],drag:null,hover:-1,pointParch:false,firstBadShown:false,t:0,blockedT:[0,0,0],hopWait:0,toolbox:false};
 
 /* ================= canvas + camera ================= */
 const cv=document.getElementById('cv'),cx=cv.getContext('2d'),stage=document.getElementById('stage');
 let cam={s:1,ox:0,oy:0},DPR=1,CW=0,CH=0;
 function resize(){const r=stage.getBoundingClientRect();DPR=Math.min(devicePixelRatio||1,2);CW=r.width;CH=r.height;cv.width=CW*DPR;cv.height=CH*DPR;
-  // fit the line (x: 0..WW) and the room from y=40 down to WH; extra space is filled with more wall/floor
-  const s=Math.min(CW/WW,CH/(WH-40));cam.s=s;cam.ox=(CW-WW*s)/2;cam.oy=CH-WH*s+ (CH-(WH-40)*s>0?-(CH-(WH-40)*s)*.25:0);}
+  if(L.plate){const s=Math.max(CW/L.WW,CH/L.WH);cam.s=s;cam.ox=(CW-L.WW*s)/2;cam.oy=Math.min(0,Math.max(CH-L.WH*s,CH*.72-L.LY*s));return;}
+  const s=Math.min(CW/L.WW,CH/(L.WH-40));cam.s=s;cam.ox=(CW-L.WW*s)/2;cam.oy=CH-L.WH*s+(CH-(L.WH-40)*s>0?-(CH-(L.WH-40)*s)*.25:0);}
 new ResizeObserver(resize).observe(stage);addEventListener('resize',resize);
 const toS=(x,y)=>[cam.ox+x*cam.s,cam.oy+y*cam.s], toW=(sx,sy)=>[(sx-cam.ox)/cam.s,(sy-cam.oy)/cam.s];
-function spr(img,x,y,sc=1,alpha=1){if(!img.complete||!img.naturalWidth)return;const w=img.naturalWidth*sc*cam.s,h=img.naturalHeight*sc*cam.s;const [a,b]=toS(x,y);
-  cx.globalAlpha=alpha;cx.drawImage(img,Math.round(a-w/2),Math.round(b-h),Math.round(w),Math.round(h));cx.globalAlpha=1;}   // bottom-center anchor
+function spr(im,x,y,sc=1,alpha=1){if(!im||!im.complete||!im.naturalWidth)return;const w=im.naturalWidth*sc*cam.s,h=im.naturalHeight*sc*cam.s;const [a,b]=toS(x,y);
+  cx.globalAlpha=alpha;cx.drawImage(im,Math.round(a-w/2),Math.round(b-h),Math.round(w),Math.round(h));cx.globalAlpha=1;}
 
-/* ================= drawing ================= */
-function tiles(){
-  const tw=128*cam.s;if(!IMG.wall.naturalWidth)return;
-  const [x0]=toS(0,0);const seam=toS(0,WALL_Y)[1];
-  const startX=x0-Math.ceil(x0/tw)*tw;
-  for(let y=seam;y>-tw;y-=tw)for(let x=startX;x<CW;x+=tw)cx.drawImage(IMG.wall,2,2,128,128,Math.floor(x),Math.floor(y-tw),Math.ceil(tw)+1,Math.ceil(tw)+1);
-  for(let y=seam;y<CH;y+=tw)for(let x=startX;x<CW;x+=tw)cx.drawImage(IMG.floor,2,2,128,128,Math.floor(x),Math.floor(y),Math.ceil(tw)+1,Math.ceil(tw)+1);
-  cx.fillStyle='#2a160c';cx.fillRect(0,seam-3*cam.s,CW,8*cam.s);cx.fillStyle='#7a3f22';cx.fillRect(0,seam-6*cam.s,CW,3*cam.s);
-  // soft vignette so the line reads
-  const g=cx.createRadialGradient(CW/2,toS(0,LY-60)[1],CW*.15,CW/2,CH/2,CW*.75);g.addColorStop(0,'#0000');g.addColorStop(1,'#0007');cx.fillStyle=g;cx.fillRect(0,0,CW,CH);
-}
+/* ================= room ================= */
+function roomTiles(){const tw=128*cam.s,W=ROOM['wall-log-tile'];if(!W.naturalWidth)return;const [x0]=toS(0,0),seam=toS(0,215)[1],sx=x0-Math.ceil(x0/tw)*tw;
+  for(let y=seam;y>-tw;y-=tw)for(let x=sx;x<CW;x+=tw)cx.drawImage(W,2,2,128,128,Math.floor(x),Math.floor(y-tw),Math.ceil(tw)+1,Math.ceil(tw)+1);
+  for(let y=seam;y<CH;y+=tw)for(let x=sx;x<CW;x+=tw)cx.drawImage(ROOM['floor-plank-tile'],2,2,128,128,Math.floor(x),Math.floor(y),Math.ceil(tw)+1,Math.ceil(tw)+1);
+  cx.fillStyle='#2a160c';cx.fillRect(0,seam-3*cam.s,CW,8*cam.s);}
 function room(t){
-  spr(IMG.window,200,175);spr(IMG.window,700,170);
-  spr(IMG.wreath,380,120);
-  spr(Math.floor(t*4)%2?IMG.fire2:IMG.fire1,520,236);
-  spr(IMG.rug,520,300);
-  spr(S.pointParch?IMG.deskHi:IMG.desk,890,262);
-  spr(IMG.tree,1085,262);
-  spr(IMG.giftPile,1150,290,.9);
-  if(S.pointParch){const [a,b]=toS(890,52+Math.sin(t*6)*5);cx.font=`700 ${18*cam.s}px 'Pixelify Sans',monospace`;cx.textAlign='center';cx.textBaseline='middle';
-    cx.lineWidth=5*cam.s;cx.strokeStyle='#2a160c';cx.strokeText('▼ recipe',a,b);cx.fillStyle='#FFC542';cx.fillText('▼ recipe',a,b);}
+  if(L.plate){const p=img('room-plate');if(p.naturalWidth){const [a,b]=toS(0,0);cx.drawImage(p,a,b,L.WW*cam.s,L.WH*cam.s);}}
+  else{roomTiles();spr(ROOM['window-snowy'],200,175);spr(ROOM['window-snowy'],700,170);spr(ROOM.wreath,380,120);
+    spr(Math.floor(t*4)%2?ROOM['fireplace-fire-2']:ROOM['fireplace-fire-1'],520,236);spr(ROOM.rug,520,300);
+    spr(S.pointParch?ROOM['santa-desk-highlight']:ROOM['santa-desk'],890,262);spr(ROOM['christmas-tree'],1085,262);spr(ROOM['gift-pile'],1150,290,.9);
+    if(S.pointParch){const [a,b]=toS(890,52+Math.sin(t*6)*5);label('▼ recipe',a,b,18);}}
+  const g=cx.createRadialGradient(CW/2,toS(0,L.LY-60)[1],CW*.15,CW/2,CH/2,CW*.75);g.addColorStop(0,'#0000');g.addColorStop(1,'#0006');cx.fillStyle=g;cx.fillRect(0,0,CW,CH);}
+function label(txt,a,b,size){cx.font=`700 ${size*cam.s*(L.plate?1.6:1)}px 'Pixelify Sans',monospace`;cx.textAlign='center';cx.textBaseline='middle';
+  cx.lineWidth=5*cam.s;cx.strokeStyle='#2a160c';cx.strokeText(txt,a,b);cx.fillStyle='#FFC542';cx.fillText(txt,a,b);}
+
+/* ================= the live line =================
+   nodes: 0 = hopper exit, 1..3 = station spots, 4 = sleigh. A belt exists between neighbours that are both present.
+   Toys roll right until: a station they still need, a gap in the belt, or the toy ahead. Edit stations any time. */
+const SPOT=i=>L.nodes[i+1], present=n=>n===0||n===4||!!S.spots[n-1];
+const SPEED=()=>L.plate?190:120, GAP=()=>L.plate?120:72, WORK=1.1, SPAWN=2.6;
+function stepLine(dt){
+  if(S.phase!=='live'||S.paused||S.talking)return;
+  const toys=S.toys.sort((a,b)=>b.x-a.x);
+  toys.forEach((t,i)=>{
+    const ahead=i>0?toys[i-1]:null;
+    const at=L.nodes.findIndex(x=>Math.abs(t.x-x)<1);
+    if(at>=1&&at<=3&&S.spots[at-1]&&!t.done[at-1]){t.work+=dt;t.at=at-1;if(t.work>=WORK){apply(t,at-1);t.done[at-1]=1;t.work=0;}return;}
+    t.at=-1;if(at===4){deliver(t);return;}
+    const next=L.nodes.findIndex(x=>x>t.x+.5);if(next<0)return;
+    const prev=next-1;if(!present(prev)||!present(next)){t.wait+=dt;return;}   // gap: wait at the end of the belt
+    let target=L.nodes[next];if(ahead)target=Math.min(target,ahead.x-GAP());
+    const nx=Math.min(target,t.x+SPEED()*dt);t.wait=nx<=t.x+.01?t.wait+dt:0;t.x=Math.max(t.x,nx);
+  });
+  S.toys=S.toys.filter(t=>!t.gone);
+  const blockedAtHopper=S.toys.some(t=>t.x<L.nodes[0]+GAP());S.hopWait=blockedAtHopper?S.hopWait+dt:0;
+  S.spawnT+=dt;if(S.spawnT>=SPAWN&&!blockedAtHopper&&S.delivered<ORDER.goal){S.spawnT=0;S.dispenseT=.5;
+    S.toys.push({x:L.nodes[0],type:ORDER.toy,st:{built:0,painted:0,wrapped:0,paintWrap:0},done:[0,0,0],work:0,wait:0,at:-1,bad:null});}
+  S.blockedT=S.blockedT.map(v=>Math.max(0,v-dt));S.dispenseT=Math.max(0,(S.dispenseT||0)-dt);
 }
-function spot(i,t){
-  const x=SPOTS[i],occ=S.spots[i],hov=S.drag&&S.hover===i;
-  if(occ&&!(hov&&S.drag.from!==i))return;
-  const g=.5+.5*Math.sin(t*4+i),[a,b]=toS(x-100,LY-36),w=200*cam.s,h=44*cam.s;
+function apply(t,i){
+  const k=S.spots[i],st=t.st,x=SPOT(i);let msg,bad=false;
+  if(k==='build'){if(st.wrapped){st.wrapped=0;st.paintWrap=0;st.built=1;msg='Rip! Paper off';bad=true;t.bad??='unwrap';}else if(!st.built){st.built=1;msg='Built!';}else msg='Already built';}
+  if(k==='paint'){if(st.wrapped){st.paintWrap=1;msg='Painting… paper?';bad=true;t.bad??='paintwrap';}
+    else if(!st.built){S.bench[i]=1;S.blockedT[i]=WORK;msg='Nothing to paint!';bad=true;t.bad??='bench';}else{st.painted=1;msg='Painted!';}}
+  if(k==='wrap'){st.wrapped=1;if(!st.built){msg='Wrapped… a log?';bad=true;t.bad??='log';}else msg='Wrapped!';}
+  bubble(x,msg,bad);
+}
+function deliver(t){t.gone=1;const s=t.st,ok=s.built&&s.painted&&s.wrapped&&!s.paintWrap;
+  if(ok){S.delivered++;bubble(SPOT(3)+(L.nodes[4]-SPOT(3)),`+1 gift  ${S.delivered}/${ORDER.goal}`,false);
+    if(S.delivered>=ORDER.goal){S.phase='won';confetti();tinsel('cheer');
+      say(['Three gifts in the sleigh! You cracked it: <b>order matters</b>. Build → Paint → Wrap.'],()=>document.getElementById('win').classList.add('show'));}}
+  else{S.rejected++;const why=t.bad||(!s.painted?'unpainted':!s.wrapped?'unwrapped':'x');
+    const short={bench:'✗ Not painted',paintwrap:'✗ Paint on paper',unwrap:'✗ Not wrapped',log:'✗ It\'s a log!',unpainted:'✗ Not painted',unwrapped:'✗ Not wrapped'}[why]||'✗ Rejected';
+    bubble(L.nodes[4],short,true);
+    if(!S.firstBadShown){S.firstBadShown=1;S.pointParch=true;tinsel('worried');
+      const long={bench:'The Paint elf painted an empty bench. There was no toy yet!',paintwrap:'The paint went on the wrapping paper. The toy inside is still bare wood.',
+        unwrap:'The Build elf had to rip the paper off, so it arrived unwrapped.',log:'Santa unwrapped… a log!',unpainted:'Santa wants it painted.',unwrapped:'Santa wants it wrapped.'}[why]||'Santa sent that one back.';
+      say([long+' The line keeps running. Drag stations around <b>while it runs</b>, or check the <b>recipe on Santa\'s desk</b>.']);}}
+  ui();}
+function bubble(x,text,bad){S.bubbles.push({x,text,bad,born:S.t});}
+function confetti(){const [a,b]=toS(L.nodes[4],L.LY-120*(L.plate?1.6:1));for(let i=0;i<110;i++)S.parts.push({x:a,y:b,vx:(Math.random()-.5)*480,vy:-Math.random()*420-120,life:2+Math.random(),
+  c:['#D92036','#FFC542','#20652C','#FFFAF1','#5aa7e0'][i%5]});}
+
+/* ================= drawing the line ================= */
+function spot(i,t){const x=SPOT(i),occ=S.spots[i],hov=S.drag&&S.hover===i;if(occ&&!(hov&&S.drag.from!==i))return;
+  const bw=L.benchW+8,g=.5+.5*Math.sin(t*4+i),[a,b]=toS(x-bw/2,L.LY-bw*.22),w=bw*cam.s,h=bw*.24*cam.s;
   cx.fillStyle=hov?'rgba(255,197,66,.45)':`rgba(255,197,66,${.08+.16*g})`;cx.fillRect(a,b,w,h);
-  cx.setLineDash([8*cam.s,6*cam.s]);cx.lineWidth=3*cam.s;cx.strokeStyle=hov?'#fff':'#FFC542';cx.strokeRect(a,b,w,h);cx.setLineDash([]);
-  if(!occ){const [c,d]=toS(x,LY-14);cx.font=`700 ${22*cam.s}px 'Pixelify Sans',monospace`;cx.fillStyle='#fff9';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(i+1,c,d);}
-}
-/* belts snap in automatically between occupied neighbours */
-function belts(t){
-  const nodes=[HOP+55,...SPOTS,SLEIGH-70],has=[true,...S.spots.map(Boolean),true];
-  const f=S.phase==='running'?[IMG.conv1,IMG.conv2,IMG.conv3][Math.floor(t*10)%3]:IMG.conv1;
-  for(let i=0;i<nodes.length-1;i++){if(!has[i]||!has[i+1])continue;
-    const a=nodes[i]+(i===0?0:70),b=nodes[i+1]-(i+1===nodes.length-1?0:70);
-    for(let x=a;x<b;x+=124){const seg=Math.min(124,b-x);if(!f.naturalWidth)continue;
-      const [sx,sy]=toS(x,LY-BELT);const w=seg*cam.s,h=50*cam.s;
-      cx.drawImage(f,2,0,Math.max(8,seg*(128/124)),50,Math.round(sx),Math.round(sy-h),Math.round(w)+1,Math.round(h));}
-  }
-}
-function benchImg(i,t){const k=S.spots[i];
-  if(S.blocked===i)return IMG[`${k}-blocked`];
-  if(S.working===i)return IMG[`${k}-work-${1+Math.floor(t*7)%2}`];
-  return IMG[`${k}-idle`];}
-function bench(i,t){const k=S.spots[i];if(!k||(S.drag&&S.drag.from===i))return;
-  spr(benchImg(i,t),SPOTS[i],LY);
-  if(S.bench[i])spr(IMG.splat,SPOTS[i]+10,LY-TOP+6,1.2);}
-function toyImg(st){
-  if(st.wrapped)return st.built?IMG.gift:IMG.wrapLog;
-  if(!st.built)return IMG.log;return st.painted?IMG.trainPaint:IMG.trainWood;}
-function drawToy(){if(!S.toy)return;const {x,y,st}=S.toy;spr(toyImg(st),x,y,TOY_S);if(st.paintWrap)spr(IMG.splat,x+6,y-10,.8);}
-function sleigh(){spr([IMG.sleigh0,IMG.sleigh1,IMG.sleigh2][S.sleigh],SLEIGH,LY+18);}
-function preview(){if(!S.drag||S.hover<0)return;spr(IMG[`${S.drag.k}-idle`],SPOTS[S.hover],LY,1,.55);}
-function bubbles(t){
-  S.bubbles=S.bubbles.filter(b=>t-b.born<2.2);
-  S.bubbles.forEach(b=>{const age=t-b.born,[a,y0]=toS(b.x,LY-210-age*14);const fs=17*cam.s;
-    cx.font=`700 ${fs}px 'Pixelify Sans',monospace`;const w=cx.measureText(b.text).width+18*cam.s,h=fs+14*cam.s;
+  cx.setLineDash([8*cam.s,6*cam.s]);cx.lineWidth=3*cam.s;cx.strokeStyle=hov?'#fff':'#FFC542';cx.strokeRect(a,b,w,h);cx.setLineDash([]);}
+function belts(t){const running=S.phase==='live'&&!S.paused&&!S.talking;
+  const frames=['conveyor-1','conveyor-2','conveyor-3'].map(img).filter(i=>i.naturalWidth);if(!frames.length)return;
+  const f=running?frames[Math.floor(t*10)%frames.length]:frames[0];const segW=f.naturalWidth-4,half=L.benchW/2-6;
+  for(let n=0;n<4;n++){if(!present(n)||!present(n+1))continue;
+    const a=L.nodes[n]+(n===0?0:half),b=L.nodes[n+1]-(n+1===4?L.benchW*.3:half);
+    for(let x=a;x<b;x+=segW){const seg=Math.min(segW,b-x),[sx,sy]=toS(x,L.LY-L.belt*.2);const w=seg*cam.s,h=f.naturalHeight*cam.s;
+      cx.drawImage(f,2,0,Math.max(8,seg),f.naturalHeight,Math.round(sx),Math.round(sy-h),Math.round(w)+1,Math.round(h));}}}
+function benchSprite(i,t){const k=S.spots[i];if(S.blockedT[i]>0)return img(`${k}-blocked`);
+  if(S.toys.some(y=>y.at===i))return img(`${k}-work-${1+Math.floor(t*7)%2}`);return img(`${k}-idle`);}
+function bench(i,t){const k=S.spots[i];if(!k||(S.drag&&S.drag.from===i))return;spr(benchSprite(i,t),SPOT(i),L.LY);
+  if(S.bench[i])spr(img('paint-splat'),SPOT(i)+10,L.LY-L.counter+6,L.plate?1:1.2);}
+function toyY(x){let y=L.LY-L.belt;for(let i=0;i<3;i++){if(!S.spots[i])continue;const d=Math.abs(x-SPOT(i)),r=L.benchW*.45;if(d<r){const k=1-d/r;y=Math.min(y,L.LY-L.counter-(L.belt-L.counter>0?0:0))*k+y*(1-k);}}return y;}
+function toys(){S.toys.forEach(t=>{const y=toyY(t.x);spr(img(toyName(t)),t.x,y,L.toyS);if(t.st.paintWrap)spr(img('paint-splat'),t.x+6,y-10,.8);});}
+function hopper(){const jam=S.hopWait>2.5&&img('hopper-jammed').naturalWidth;spr(img(jam?'hopper-jammed':(S.dispenseT>0?'hopper-dispense':'hopper-idle')),L.nodes[0]-(L.plate?110:45),L.LY);}
+function sleigh(){spr(img(S.delivered>=ORDER.goal?'sleigh-full':S.delivered>0?'sleigh-half':'sleigh-empty'),L.nodes[4]+(L.plate?40:0),L.LY+L.sleighDy);}
+function preview(){if(!S.drag||S.hover<0)return;spr(img(`${S.drag.k}-idle`),SPOT(S.hover),L.LY,1,.55);}
+function bubbles(t){S.bubbles=S.bubbles.filter(b=>t-b.born<2.2);const k=L.plate?1.6:1;
+  S.bubbles.forEach(b=>{const age=t-b.born,[a,y0]=toS(b.x,L.LY-(210+age*14)*k);const fs=17*cam.s*k;
+    cx.font=`700 ${fs}px 'Pixelify Sans',monospace`;const w=cx.measureText(b.text).width+18*cam.s*k,h=fs+14*cam.s*k;
     cx.globalAlpha=Math.min(1,(2.2-age)*2);cx.fillStyle=b.bad?'#ffe9e9':'#FFFAF1';cx.fillRect(a-w/2,y0-h,w,h);
-    cx.lineWidth=3*cam.s;cx.strokeStyle=b.bad?'#D92036':'#2a160c';cx.strokeRect(a-w/2,y0-h,w,h);
-    cx.fillStyle=b.bad?'#a3162a':'#2a160c';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(b.text,a,y0-h/2);cx.globalAlpha=1;});
-}
+    cx.lineWidth=3*cam.s*k;cx.strokeStyle=b.bad?'#D92036':'#2a160c';cx.strokeRect(a-w/2,y0-h,w,h);
+    cx.fillStyle=b.bad?'#a3162a':'#2a160c';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(b.text,a,y0-h/2);cx.globalAlpha=1;});}
 function particles(dt){S.parts=S.parts.filter(p=>(p.life-=dt)>0);
   S.parts.forEach(p=>{p.vy+=320*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;cx.fillStyle=p.c;const z=Math.max(3,5*cam.s);cx.fillRect(Math.round(p.x),Math.round(p.y),z,z);});}
-
-/* ================= run: short turns, animated ================= */
-const MOVE=.8,WORK=.9;
-function startRun(){
-  S.phase='running';S.runs++;S.ran=true;S.sleigh=0;S.bench=[0,0,0];
-  S.toy={x:HOP+40,y:LY-38,st:{built:0,painted:0,wrapped:0,paintWrap:0}};
-  const xs=[HOP+40,...SPOTS,SLEIGH-14],ys=[LY-38,LY-TOP,LY-TOP,LY-TOP,LY-62];S.steps=[];
-  for(let i=0;i<xs.length-1;i++){S.steps.push({type:'move',a:xs[i],b:xs[i+1],ya:ys[i],yb:ys[i+1]});if(i<3)S.steps.push({type:'work',spot:i});}
-  S.steps.push({type:'end'});S.stepT=0;S.firstBad=null;S.dispensing=true;ui();
-}
-function apply(i){
-  const k=S.spots[i],st=S.toy.st,x=SPOTS[i];let msg,bad=false;
-  if(k==='build'){if(st.wrapped){st.wrapped=0;st.paintWrap=0;st.built=1;msg='Rip! Paper off';bad=true;S.firstBad??='unwrap';}else{st.built=1;msg='Built!';}}
-  if(k==='paint'){if(st.wrapped){st.paintWrap=1;msg='Painting… paper?';bad=true;S.firstBad??='paintwrap';}
-    else if(!st.built){S.bench[i]=1;S.blocked=i;msg='Nothing to paint!';bad=true;S.firstBad??='bench';}else{st.painted=1;msg='Painted!';}}
-  if(k==='wrap'){st.wrapped=1;if(!st.built){msg='Wrapped… a log?';bad=true;S.firstBad??='log';}else msg='Wrapped!';}
-  S.bubbles.push({x,text:msg,bad,born:S.t});
-}
-function step(dt){
-  if(S.phase!=='running')return;const s=S.steps[0];if(!s)return;S.stepT+=dt;
-  if(s.type==='move'){const k=Math.min(1,S.stepT/MOVE),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
-    S.toy.x=s.a+(s.b-s.a)*e;S.toy.y=s.ya+(s.yb-s.ya)*e+Math.sin(Math.PI*e)*(-10);
-    S.working=-1;S.blocked=-1;if(k>=1){S.steps.shift();S.stepT=0;S.dispensing=false;}}
-  else if(s.type==='work'){if(!s.done){s.done=1;S.working=s.spot;apply(s.spot);}if(S.stepT>=WORK){S.working=-1;S.blocked=-1;S.steps.shift();S.stepT=0;}}
-  else if(s.type==='end'){S.steps.shift();finish();}
-}
-function finish(){
-  const st=S.toy.st,ok=st.built&&st.painted&&st.wrapped&&!st.paintWrap;S.toy=null;
-  if(ok){S.phase='won';S.sleigh=2;confetti();tinsel('cheer');
-    say(['Delivered! You cracked it: <b>order matters</b>. Build → Paint → Wrap.'],()=>document.getElementById('win').classList.add('show'));
-    document.getElementById('winruns').textContent=S.runs===1?'first try!':`${S.runs} runs`;}
-  else{S.phase='setup';S.failed++;S.pointParch=true;S.sleigh=1;tinsel('worried');
-    const why={bench:'The Paint elf painted an empty bench. There was no toy yet!',paintwrap:'The paint went on the wrapping paper. The toy inside is still bare wood.',
-      unwrap:'The Build elf had to rip the paper off, so it arrived unwrapped.',log:'Santa unwrapped… a log.'}[S.firstBad]||'Not quite!';
-    say([why+' Drag stations to swap them, or check the <b>recipe on Santa\'s desk</b>.']);}
-  ui();
-}
-function confetti(){const [a,b]=toS(SLEIGH,LY-120);for(let i=0;i<110;i++)S.parts.push({x:a,y:b,vx:(Math.random()-.5)*480,vy:-Math.random()*420-120,life:2+Math.random(),
-  c:['#D92036','#FFC542','#20652C','#FFFAF1','#5aa7e0'][i%5]});}
 
 /* ================= mentor ================= */
 const mentor=document.getElementById('mentor'),btext=document.getElementById('btext'),bnext=document.getElementById('bnext');
 let lines=[],onDone=null;
-function tinsel(m){document.getElementById('tinsel').src=`assets/characters/tinsel-${m}.png`;}
-function say(ls,cb){lines=ls.slice();onDone=cb||null;btext.innerHTML=lines.shift();bnext.textContent=lines.length?'tap ▸':'got it ✓';mentor.classList.add('show');stage.classList.add('talking');}
+function tinsel(m){document.getElementById('tinsel').src=path('tinsel-'+m);}
+function say(ls,cb){lines=ls.slice();onDone=cb||null;btext.innerHTML=lines.shift();bnext.textContent=lines.length?'tap ▸':'got it ✓';
+  mentor.classList.add('show');stage.classList.add('talking');S.talking=true;}
 document.getElementById('bubble').onclick=()=>{
   if(lines.length){btext.innerHTML=lines.shift();bnext.textContent=lines.length?'tap ▸':'got it ✓';if(!lines.length&&S.phase==='intro')S.pointParch=true;return;}
-  mentor.classList.remove('show');stage.classList.remove('talking');const f=onDone;onDone=null;
-  if(S.phase==='intro'){S.phase='setup';ui();}if(f)f();};
+  mentor.classList.remove('show');stage.classList.remove('talking');S.talking=false;const f=onDone;onDone=null;
+  if(S.phase==='intro'){S.phase='live';ui();}if(f)f();};
 
-/* ================= palette + drag ================= */
+/* ================= palette + live drag ================= */
 const pal=document.getElementById('palette'),toolbox=document.getElementById('toolbox');
 Object.entries(ST).forEach(([k,st])=>{const d=document.createElement('div');d.className='card';d.dataset.k=k;
-  d.innerHTML=`<img src="assets/ui/icon-${k}.png" alt=""><div class="nm">${st.name}</div>`;pal.appendChild(d);
-  d.addEventListener('pointerdown',e=>{if(d.classList.contains('used')||S.phase!=='setup')return;e.preventDefault();beginDrag(k,-1,e);});});
+  d.innerHTML=`<img data-icon="${k}" src="${path('icon-'+k)}" alt=""><div class="nm">${st.name}</div>`;pal.appendChild(d);
+  d.addEventListener('pointerdown',e=>{if(d.classList.contains('used')||S.phase!=='live')return;e.preventDefault();beginDrag(k,-1,e);});});
 document.getElementById('tbtn').onclick=()=>{if(S.phase==='intro')return;S.toolbox=!S.toolbox;toolbox.classList.toggle('open',S.toolbox);
   document.getElementById('tbimg').src=`assets/ui/toolbox-${S.toolbox?'open':'closed'}.png`;ui();};
 let ghost=null;
-function beginDrag(k,from,e){S.drag={k,from};ghost=document.createElement('img');ghost.className='ghost';ghost.src=`assets/ui/icon-${k}.png`;document.body.appendChild(ghost);moveDrag(e);}
+function beginDrag(k,from,e){S.drag={k,from};ghost=document.createElement('img');ghost.className='ghost';ghost.src=path('icon-'+k);document.body.appendChild(ghost);moveDrag(e);}
 function moveDrag(e){if(!S.drag)return;ghost.style.left=e.clientX+'px';ghost.style.top=e.clientY+'px';
   const r=stage.getBoundingClientRect(),[wx,wy]=toW(e.clientX-r.left,e.clientY-r.top);
-  S.hover=-1;let best=140;SPOTS.forEach((sx,i)=>{const d=Math.hypot(wx-sx,(wy-(LY-70))*1.4);if(d<best){best=d;S.hover=i;}});}
+  S.hover=-1;let best=L.benchW*.75;[0,1,2].forEach(i=>{const d=Math.hypot(wx-SPOT(i),(wy-(L.LY-L.benchW*.35))*1.3);if(d<best){best=d;S.hover=i;}});}
 function endDrag(){if(!S.drag)return;const {k,from}=S.drag,to=S.hover;
   if(to>=0){const prev=S.spots[to];if(from>=0)S.spots[from]=prev;S.spots[to]=k;}else if(from>=0)S.spots[from]=null;
-  S.bench=[0,0,0];S.sleigh=0;S.drag=null;S.hover=-1;ghost.remove();ghost=null;ui();}
+  S.bench=[0,0,0];S.drag=null;S.hover=-1;ghost.remove();ghost=null;ui();}
 addEventListener('pointermove',moveDrag);addEventListener('pointerup',endDrag);addEventListener('pointercancel',endDrag);
-cv.addEventListener('pointerdown',e=>{
-  const r=stage.getBoundingClientRect(),[wx,wy]=toW(e.clientX-r.left,e.clientY-r.top);
-  if(S.phase==='setup')for(let i=0;i<3;i++){if(S.spots[i]&&Math.abs(wx-SPOTS[i])<96&&wy>LY-188&&wy<LY){e.preventDefault();beginDrag(S.spots[i],i,e);return;}}
-  if(Math.abs(wx-890)<114&&wy>60&&wy<262)openParch();});
+cv.addEventListener('pointerdown',e=>{const r=stage.getBoundingClientRect(),[wx,wy]=toW(e.clientX-r.left,e.clientY-r.top);
+  if(S.phase==='live')for(let i=0;i<3;i++){if(S.spots[i]&&Math.abs(wx-SPOT(i))<L.benchW/2&&wy>L.LY-L.benchW&&wy<L.LY){e.preventDefault();beginDrag(S.spots[i],i,e);return;}}
+  if(!L.plate&&Math.abs(wx-890)<114&&wy>60&&wy<262)openParch();});
 
-/* ================= parchment / run / replay ================= */
+/* ================= parchment / live control / replay ================= */
 const modal=document.getElementById('modal');
-function openParch(){if(S.phase==='running')return;modal.classList.add('show');S.pointParch=false;ui();}
+function openParch(){modal.classList.add('show');S.pointParch=false;ui();}
 document.getElementById('modalx').onclick=()=>modal.classList.remove('show');
 document.getElementById('parchbtn').onclick=openParch;document.getElementById('tipparch').onclick=openParch;
-const runBtn=document.getElementById('run');
-runBtn.onclick=()=>{if(S.spots.every(Boolean)&&S.phase==='setup'){toolbox.classList.remove('open');S.toolbox=false;document.getElementById('tbimg').src='assets/ui/toolbox-closed.png';
-  mentor.classList.remove('show');stage.classList.remove('talking');startRun();}};
+const liveBtn=document.getElementById('live');
+liveBtn.onclick=()=>{if(S.phase!=='live')return;S.paused=!S.paused;ui();};
 document.getElementById('replay').onclick=()=>{document.getElementById('win').classList.remove('show');tinsel('happy');
-  Object.assign(S,{phase:'setup',spots:[null,null,null],bench:[0,0,0],runs:0,ran:false,sleigh:0,failed:0,pointParch:false});ui();};
+  Object.assign(S,{phase:'live',spots:[null,null,null],bench:[0,0,0],toys:[],delivered:0,rejected:0,firstBadShown:false,pointParch:false,spawnT:1.5});ui();};
 
-function ui(){
-  const placed=S.spots.filter(Boolean).length,full=placed===3;
+function ui(){const placed=S.spots.filter(Boolean).length,full=placed===3;
   document.querySelectorAll('.card').forEach(c=>{c.classList.toggle('used',S.spots.includes(c.dataset.k));c.classList.remove('wiggle');});
-  document.getElementById('tbtn').classList.toggle('pulse',S.phase==='setup'&&!S.toolbox&&!full);
-  if(S.phase==='setup'&&S.toolbox&&!full){const c=document.querySelector('.card:not(.used)');c&&c.classList.add('wiggle');}
-  runBtn.disabled=!(full&&S.phase==='setup');runBtn.classList.toggle('pulse',full&&S.phase==='setup');
+  document.getElementById('tbtn').classList.toggle('pulse',S.phase==='live'&&!S.toolbox&&!full);
+  if(S.phase==='live'&&S.toolbox&&!full){const c=document.querySelector('.card:not(.used)');c&&c.classList.add('wiggle');}
+  liveBtn.classList.toggle('paused',S.paused);liveBtn.innerHTML=S.phase==='won'?'✓ DONE':S.paused?'▶ PAUSED':'<i></i> LIVE';
+  document.getElementById('goalchip').textContent=`Gifts in the sleigh: ${S.delivered}/${ORDER.goal}`;
   let now;
   if(S.phase==='intro')now='Meet Tinsel. Tap her speech bubble.';
-  else if(S.phase==='running')now='Watch the toy travel down the line…';
-  else if(S.phase==='won')now='Delivered! Order matters: Build → Paint → Wrap.';
-  else if(!S.toolbox&&!full)now='Tap the <b>toolbox</b> in the corner.';
-  else if(!full)now=`Drag a station onto a glowing spot (${placed}/3).`;
-  else if(S.failed)now='Drag one station onto another to swap, then RUN.';
-  else now='All set. Press <b>RUN</b>!';
-  document.getElementById('now').innerHTML=now;document.getElementById('runs').textContent=S.runs;
-  const done={toolbox:S.toolbox||placed>0||S.ran,placed:full||S.ran,ran:S.ran,won:S.phase==='won'};
-  document.querySelectorAll('#checklist li').forEach(li=>li.classList.toggle('done',!!done[li.dataset.k]));
-}
+  else if(S.phase==='won')now='Done! Order matters: Build → Paint → Wrap.';
+  else if(!S.toolbox&&!placed)now='Logs are piling up! Tap the <b>toolbox</b>.';
+  else if(!full)now=`Drag stations onto the glowing spots (${placed}/3). The line keeps running.`;
+  else if(S.rejected)now='Santa is sending gifts back. Swap stations <b>while it runs</b>.';
+  else now='Watch the toys roll. Rearrange any time.';
+  document.getElementById('now').innerHTML=now;document.getElementById('dlv').textContent=S.delivered;document.getElementById('rej').textContent=S.rejected;
+  const done={toolbox:S.toolbox||placed>0,placed:full,first:S.delivered>0,won:S.phase==='won'};
+  document.querySelectorAll('#checklist li').forEach(li=>li.classList.toggle('done',!!done[li.dataset.k]));}
 
 /* ================= loop ================= */
 let last=performance.now();
-function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;S.t+=dt;step(dt);
-  cx.setTransform(DPR,0,0,DPR,0,0);cx.imageSmoothingEnabled=false;cx.clearRect(0,0,CW,CH);
-  tiles();room(S.t);
-  for(let i=0;i<3;i++)spot(i,S.t);
-  belts(S.t);
-  spr(S.dispensing?IMG.hopDisp:IMG.hopIdle,HOP,LY);
-  for(let i=0;i<3;i++)bench(i,S.t);
-  preview();sleigh();drawToy();bubbles(S.t);particles(dt);
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;S.t+=dt;stepLine(dt);
+  cx.setTransform(DPR,0,0,DPR,0,0);cx.imageSmoothingEnabled=SET!=='b-pixel'&&SET!=='v3-pixel-hd';cx.clearRect(0,0,CW,CH);
+  room(S.t);for(let i=0;i<3;i++)spot(i,S.t);belts(S.t);hopper();for(let i=0;i<3;i++)bench(i,S.t);preview();sleigh();toys();bubbles(S.t);particles(dt);
   requestAnimationFrame(frame);}
-resize();ui();requestAnimationFrame(frame);
-
+loadSet();resize();ui();requestAnimationFrame(frame);
 setTimeout(()=>say([
-  "Oh thank goodness, you're here! You're Santa's <b>new PM</b>. The old manager quit and the workshop is empty.",
-  "Your first job: <b>get one toy into the sleigh</b>. The recipe's on Santa's desk. Now open the <b>toolbox</b>!"]),500);
+  "Oh thank goodness, you're here! You're Santa's <b>new PM</b>. The old manager quit, and the line is <b>already running</b>!",
+  "Logs are piling up. Get <b>3 gifts into the sleigh</b>: open the <b>toolbox</b> and drop stations onto the line. The recipe's on Santa's desk."]),500);
 </script>
 </body>
 </html>
