@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" shape-rendering="crispEdges">
+  <!-- Pixel Santa hat: C-JAM logo -->
+  <rect width="64" height="64" rx="14" fill="#173a2e"/>
+  <!-- hat body -->
+  <path fill="#d7263d" d="M14 42h36v-6h-2v-6h-2v-6h-4v-4h-6v-2h-8v4h-4v6h-4v6h-2v6h-4z"/>
+  <!-- droop to the right -->
+  <path fill="#d7263d" d="M36 16h8v2h4v4h2v6h-4v-4h-4v-2h-6z"/>
+  <!-- shade -->
+  <path fill="#a51c30" d="M40 24h2v6h2v6h2v6h-6z"/>
+  <!-- fur trim -->
+  <rect x="10" y="40" width="44" height="10" fill="#f4f1ea"/>
+  <rect x="10" y="48" width="44" height="2" fill="#cfc8bb"/>
+  <!-- pompom -->
+  <rect x="46" y="26" width="10" height="10" fill="#f4f1ea"/>
+  <rect x="48" y="24" width="6" height="14" fill="#f4f1ea"/>
+  <rect x="44" y="28" width="14" height="6" fill="#f4f1ea"/>
+</svg>
