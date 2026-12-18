@@ -1,0 +1,173 @@
+[
+  {
+    "name": "tinsel-happy",
+    "file": "tinsel-happy.png",
+    "w": 200,
+    "h": 170,
+    "anchor": "bottom-center",
+    "group": "tinsel",
+    "frame": 0
+  },
+  {
+    "name": "tinsel-worried",
+    "file": "tinsel-worried.png",
+    "w": 200,
+    "h": 170,
+    "anchor": "bottom-center",
+    "group": "tinsel",
+    "frame": 1
+  },
+  {
+    "name": "tinsel-cheer",
+    "file": "tinsel-cheer.png",
+    "w": 200,
+    "h": 170,
+    "anchor": "bottom-center",
+    "group": "tinsel",
+    "frame": 2
+  },
+  {
+    "name": "paint-idle",
+    "file": "paint-idle.png",
+    "w": 196,
+    "h": 173,
+    "anchor": "bottom-center",
+    "group": "paint",
+    "frame": 0
+  },
+  {
+    "name": "paint-work-1",
+    "file": "paint-work-1.png",
+    "w": 196,
+    "h": 173,
+    "anchor": "bottom-center",
+    "group": "paint",
+    "frame": 1
+  },
+  {
+    "name": "paint-work-2",
+    "file": "paint-work-2.png",
+    "w": 196,
+    "h": 173,
+    "anchor": "bottom-center",
+    "group": "paint",
+    "frame": 2
+  },
+  {
+    "name": "paint-blocked",
+    "file": "paint-blocked.png",
+    "w": 196,
+    "h": 173,
+    "anchor": "bottom-center",
+    "group": "paint",
+    "frame": 3
+  },
+  {
+    "name": "conveyor-1",
+    "file": "conveyor-1.png",
+    "w": 132,
+    "h": 64,
+    "anchor": "bottom-center",
+    "group": "conveyor",
+    "frame": 0
+  },
+  {
+    "name": "conveyor-2",
+    "file": "conveyor-2.png",
+    "w": 132,
+    "h": 64,
+    "anchor": "bottom-center",
+    "group": "conveyor",
+    "frame": 1
+  },
+  {
+    "name": "raw-log",
+    "file": "raw-log.png",
+    "w": 64,
+    "h": 52,
+    "anchor": "bottom-center",
+    "group": "item",
+    "frame": 0
+  },
+  {
+    "name": "train-wood",
+    "file": "train-wood.png",
+    "w": 64,
+    "h": 49,
+    "anchor": "bottom-center",
+    "group": "item",
+    "frame": 0
+  },
+  {
+    "name": "train-painted",
+    "file": "train-painted.png",
+    "w": 64,
+    "h": 51,
+    "anchor": "bottom-center",
+    "group": "item",
+    "frame": 0
+  },
+  {
+    "name": "gift",
+    "file": "gift.png",
+    "w": 53,
+    "h": 56,
+    "anchor": "bottom-center",
+    "group": "item",
+    "frame": 0
+  },
+  {
+    "name": "gift-tagged",
+    "file": "gift-tagged.png",
+    "w": 54,
+    "h": 56,
+    "anchor": "bottom-center",
+    "group": "item",
+    "frame": 0
+  },
+  {
+    "name": "wrapped-log",
+    "file": "wrapped-log.png",
+    "w": 64,
+    "h": 53,
+    "anchor": "bottom-center",
+    "group": "item",
+    "frame": 0
+  },
+  {
+    "name": "icon-build",
+    "file": "icon-build.png",
+    "w": 44,
+    "h": 40,
+    "anchor": "bottom-center",
+    "group": "icon",
+    "frame": 0
+  },
+  {
+    "name": "icon-paint",
+    "file": "icon-paint.png",
+    "w": 44,
+    "h": 40,
+    "anchor": "bottom-center",
+    "group": "icon",
+    "frame": 0
+  },
+  {
+    "name": "icon-wrap",
+    "file": "icon-wrap.png",
+    "w": 44,
+    "h": 40,
+    "anchor": "bottom-center",
+    "group": "icon",
+    "frame": 0
+  },
+  {
+    "name": "icon-tag",
+    "file": "icon-tag.png",
+    "w": 44,
+    "h": 40,
+    "anchor": "bottom-center",
+    "group": "icon",
+    "frame": 0
+  }
+]

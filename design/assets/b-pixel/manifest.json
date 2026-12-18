@@ -1,0 +1,587 @@
+[
+  {
+    "name": "floor-plank-tile",
+    "file": "room/floor-plank-tile.png",
+    "w": 132,
+    "h": 132,
+    "anchor": "bottom-center",
+    "group": "floor-plank-tile",
+    "frame": 0
+  },
+  {
+    "name": "wall-log-tile",
+    "file": "room/wall-log-tile.png",
+    "w": 132,
+    "h": 132,
+    "anchor": "bottom-center",
+    "group": "wall-log-tile",
+    "frame": 0
+  },
+  {
+    "name": "window-snowy",
+    "file": "room/window-snowy.png",
+    "w": 148,
+    "h": 149,
+    "anchor": "bottom-center",
+    "group": "window-snowy",
+    "frame": 0
+  },
+  {
+    "name": "christmas-tree",
+    "file": "room/christmas-tree.png",
+    "w": 210,
+    "h": 262,
+    "anchor": "bottom-center",
+    "group": "christmas-tree",
+    "frame": 0
+  },
+  {
+    "name": "fireplace-fire-1",
+    "file": "room/fireplace-fire-1.png",
+    "w": 188,
+    "h": 180,
+    "anchor": "bottom-center",
+    "group": "fireplace-fire",
+    "frame": 0
+  },
+  {
+    "name": "fireplace-fire-2",
+    "file": "room/fireplace-fire-2.png",
+    "w": 188,
+    "h": 180,
+    "anchor": "bottom-center",
+    "group": "fireplace-fire",
+    "frame": 1
+  },
+  {
+    "name": "santa-desk",
+    "file": "room/santa-desk.png",
+    "w": 228,
+    "h": 202,
+    "anchor": "bottom-center",
+    "group": "santa-desk",
+    "frame": 0
+  },
+  {
+    "name": "santa-desk-highlight",
+    "file": "room/santa-desk-highlight.png",
+    "w": 228,
+    "h": 202,
+    "anchor": "bottom-center",
+    "group": "santa-desk",
+    "frame": 1
+  },
+  {
+    "name": "rug",
+    "file": "room/rug.png",
+    "w": 236,
+    "h": 120,
+    "anchor": "bottom-center",
+    "group": "rug",
+    "frame": 0
+  },
+  {
+    "name": "wreath",
+    "file": "room/wreath.png",
+    "w": 80,
+    "h": 84,
+    "anchor": "bottom-center",
+    "group": "wreath",
+    "frame": 0
+  },
+  {
+    "name": "stocking-red",
+    "file": "room/stocking-red.png",
+    "w": 48,
+    "h": 66,
+    "anchor": "bottom-center",
+    "group": "stocking-red",
+    "frame": 0
+  },
+  {
+    "name": "stocking-green",
+    "file": "room/stocking-green.png",
+    "w": 48,
+    "h": 66,
+    "anchor": "bottom-center",
+    "group": "stocking-green",
+    "frame": 0
+  },
+  {
+    "name": "gift-pile",
+    "file": "room/gift-pile.png",
+    "w": 116,
+    "h": 100,
+    "anchor": "bottom-center",
+    "group": "gift-pile",
+    "frame": 0
+  },
+  {
+    "name": "log-hopper-idle",
+    "file": "line/log-hopper-idle.png",
+    "w": 162,
+    "h": 180,
+    "anchor": "bottom-center",
+    "group": "log-hopper",
+    "frame": 0
+  },
+  {
+    "name": "log-hopper-dispensing",
+    "file": "line/log-hopper-dispensing.png",
+    "w": 162,
+    "h": 180,
+    "anchor": "bottom-center",
+    "group": "log-hopper",
+    "frame": 1
+  },
+  {
+    "name": "log-hopper-jammed",
+    "file": "line/log-hopper-jammed.png",
+    "w": 162,
+    "h": 180,
+    "anchor": "bottom-center",
+    "group": "log-hopper",
+    "frame": 2
+  },
+  {
+    "name": "conveyor-1",
+    "file": "line/conveyor-1.png",
+    "w": 132,
+    "h": 50,
+    "anchor": "bottom-center",
+    "group": "conveyor",
+    "frame": 0
+  },
+  {
+    "name": "conveyor-2",
+    "file": "line/conveyor-2.png",
+    "w": 132,
+    "h": 50,
+    "anchor": "bottom-center",
+    "group": "conveyor",
+    "frame": 1
+  },
+  {
+    "name": "conveyor-3",
+    "file": "line/conveyor-3.png",
+    "w": 132,
+    "h": 50,
+    "anchor": "bottom-center",
+    "group": "conveyor",
+    "frame": 2
+  },
+  {
+    "name": "conveyor-endcap",
+    "file": "line/conveyor-endcap.png",
+    "w": 92,
+    "h": 50,
+    "anchor": "bottom-center",
+    "group": "conveyor-endcap",
+    "frame": 0
+  },
+  {
+    "name": "build-idle",
+    "file": "stations/build-idle.png",
+    "w": 196,
+    "h": 188,
+    "anchor": "bottom-center",
+    "group": "build",
+    "frame": 0
+  },
+  {
+    "name": "build-work-1",
+    "file": "stations/build-work-1.png",
+    "w": 196,
+    "h": 188,
+    "anchor": "bottom-center",
+    "group": "build",
+    "frame": 1
+  },
+  {
+    "name": "build-work-2",
+    "file": "stations/build-work-2.png",
+    "w": 196,
+    "h": 188,
+    "anchor": "bottom-center",
+    "group": "build",
+    "frame": 2
+  },
+  {
+    "name": "build-blocked",
+    "file": "stations/build-blocked.png",
+    "w": 196,
+    "h": 188,
+    "anchor": "bottom-center",
+    "group": "build",
+    "frame": 3
+  },
+  {
+    "name": "paint-idle",
+    "file": "stations/paint-idle.png",
+    "w": 196,
+    "h": 188,
+    "anchor": "bottom-center",
+    "group": "paint",
+    "frame": 0
+  },
+  {
+    "name": "paint-work-1",
+    "file": "stations/paint-work-1.png",
+    "w": 196,
+    "h": 188,
+    "anchor": "bottom-center",
+    "group": "paint",
+    "frame": 1
+  },
+  {
+    "name": "paint-work-2",
+    "file": "stations/paint-work-2.png",
+    "w": 196,
+    "h": 188,
+    "anchor": "bottom-center",
+    "group": "paint",
+    "frame": 2
+  },
+  {
+    "name": "paint-blocked",
+    "file": "stations/paint-blocked.png",
+    "w": 196,
+    "h": 188,
+    "anchor": "bottom-center",
+    "group": "paint",
+    "frame": 3
+  },
+  {
+    "name": "wrap-idle",
+    "file": "stations/wrap-idle.png",
+    "w": 196,
+    "h": 188,
+    "anchor": "bottom-center",
+    "group": "wrap",
+    "frame": 0
+  },
+  {
+    "name": "wrap-work-1",
+    "file": "stations/wrap-work-1.png",
+    "w": 196,
+    "h": 188,
+    "anchor": "bottom-center",
+    "group": "wrap",
+    "frame": 1
+  },
+  {
+    "name": "wrap-work-2",
+    "file": "stations/wrap-work-2.png",
+    "w": 196,
+    "h": 188,
+    "anchor": "bottom-center",
+    "group": "wrap",
+    "frame": 2
+  },
+  {
+    "name": "wrap-blocked",
+    "file": "stations/wrap-blocked.png",
+    "w": 196,
+    "h": 188,
+    "anchor": "bottom-center",
+    "group": "wrap",
+    "frame": 3
+  },
+  {
+    "name": "tag-idle",
+    "file": "stations/tag-idle.png",
+    "w": 196,
+    "h": 188,
+    "anchor": "bottom-center",
+    "group": "tag",
+    "frame": 0
+  },
+  {
+    "name": "tag-work-1",
+    "file": "stations/tag-work-1.png",
+    "w": 196,
+    "h": 188,
+    "anchor": "bottom-center",
+    "group": "tag",
+    "frame": 1
+  },
+  {
+    "name": "tag-work-2",
+    "file": "stations/tag-work-2.png",
+    "w": 196,
+    "h": 188,
+    "anchor": "bottom-center",
+    "group": "tag",
+    "frame": 2
+  },
+  {
+    "name": "tag-blocked",
+    "file": "stations/tag-blocked.png",
+    "w": 196,
+    "h": 188,
+    "anchor": "bottom-center",
+    "group": "tag",
+    "frame": 3
+  },
+  {
+    "name": "paint-splat",
+    "file": "stations/paint-splat.png",
+    "w": 48,
+    "h": 44,
+    "anchor": "bottom-center",
+    "group": "paint-splat",
+    "frame": 0
+  },
+  {
+    "name": "raw-log",
+    "file": "toys/raw-log.png",
+    "w": 50,
+    "h": 40,
+    "anchor": "bottom-center",
+    "group": "raw-log",
+    "frame": 0
+  },
+  {
+    "name": "train-wood",
+    "file": "toys/train-wood.png",
+    "w": 52,
+    "h": 44,
+    "anchor": "bottom-center",
+    "group": "train-wood",
+    "frame": 0
+  },
+  {
+    "name": "train-painted",
+    "file": "toys/train-painted.png",
+    "w": 52,
+    "h": 44,
+    "anchor": "bottom-center",
+    "group": "train-painted",
+    "frame": 0
+  },
+  {
+    "name": "gift",
+    "file": "toys/gift.png",
+    "w": 48,
+    "h": 40,
+    "anchor": "bottom-center",
+    "group": "gift",
+    "frame": 0
+  },
+  {
+    "name": "gift-tagged",
+    "file": "toys/gift-tagged.png",
+    "w": 50,
+    "h": 45,
+    "anchor": "bottom-center",
+    "group": "gift-tagged",
+    "frame": 0
+  },
+  {
+    "name": "wrapped-log",
+    "file": "toys/wrapped-log.png",
+    "w": 60,
+    "h": 27,
+    "anchor": "bottom-center",
+    "group": "wrapped-log",
+    "frame": 0
+  },
+  {
+    "name": "tinsel-happy",
+    "file": "characters/tinsel-happy.png",
+    "w": 286,
+    "h": 244,
+    "anchor": "bottom-center",
+    "group": "tinsel",
+    "frame": 0
+  },
+  {
+    "name": "tinsel-worried",
+    "file": "characters/tinsel-worried.png",
+    "w": 286,
+    "h": 244,
+    "anchor": "bottom-center",
+    "group": "tinsel",
+    "frame": 1
+  },
+  {
+    "name": "tinsel-cheer",
+    "file": "characters/tinsel-cheer.png",
+    "w": 286,
+    "h": 244,
+    "anchor": "bottom-center",
+    "group": "tinsel",
+    "frame": 2
+  },
+  {
+    "name": "spare-elf-idle",
+    "file": "characters/spare-elf-idle.png",
+    "w": 84,
+    "h": 100,
+    "anchor": "bottom-center",
+    "group": "spare-elf",
+    "frame": 0
+  },
+  {
+    "name": "spare-elf-walk-1",
+    "file": "characters/spare-elf-walk-1.png",
+    "w": 84,
+    "h": 100,
+    "anchor": "bottom-center",
+    "group": "spare-elf",
+    "frame": 1
+  },
+  {
+    "name": "spare-elf-walk-2",
+    "file": "characters/spare-elf-walk-2.png",
+    "w": 84,
+    "h": 100,
+    "anchor": "bottom-center",
+    "group": "spare-elf",
+    "frame": 2
+  },
+  {
+    "name": "santa-sleigh-empty",
+    "file": "characters/santa-sleigh-empty.png",
+    "w": 200,
+    "h": 168,
+    "anchor": "bottom-center",
+    "group": "santa-sleigh",
+    "frame": 0
+  },
+  {
+    "name": "santa-sleigh-half",
+    "file": "characters/santa-sleigh-half.png",
+    "w": 200,
+    "h": 168,
+    "anchor": "bottom-center",
+    "group": "santa-sleigh",
+    "frame": 1
+  },
+  {
+    "name": "santa-sleigh-full",
+    "file": "characters/santa-sleigh-full.png",
+    "w": 200,
+    "h": 168,
+    "anchor": "bottom-center",
+    "group": "santa-sleigh",
+    "frame": 2
+  },
+  {
+    "name": "toolbox-closed",
+    "file": "ui/toolbox-closed.png",
+    "w": 72,
+    "h": 72,
+    "anchor": "bottom-center",
+    "group": "toolbox",
+    "frame": 0
+  },
+  {
+    "name": "toolbox-open",
+    "file": "ui/toolbox-open.png",
+    "w": 72,
+    "h": 72,
+    "anchor": "bottom-center",
+    "group": "toolbox",
+    "frame": 1
+  },
+  {
+    "name": "icon-build",
+    "file": "ui/icon-build.png",
+    "w": 32,
+    "h": 32,
+    "anchor": "bottom-center",
+    "group": "icon-build",
+    "frame": 0
+  },
+  {
+    "name": "icon-paint",
+    "file": "ui/icon-paint.png",
+    "w": 32,
+    "h": 32,
+    "anchor": "bottom-center",
+    "group": "icon-paint",
+    "frame": 0
+  },
+  {
+    "name": "icon-wrap",
+    "file": "ui/icon-wrap.png",
+    "w": 32,
+    "h": 32,
+    "anchor": "bottom-center",
+    "group": "icon-wrap",
+    "frame": 0
+  },
+  {
+    "name": "icon-tag",
+    "file": "ui/icon-tag.png",
+    "w": 32,
+    "h": 32,
+    "anchor": "bottom-center",
+    "group": "icon-tag",
+    "frame": 0
+  },
+  {
+    "name": "btn-run",
+    "file": "ui/btn-run.png",
+    "w": 164,
+    "h": 76,
+    "anchor": "bottom-center",
+    "group": "btn-run",
+    "frame": 0
+  },
+  {
+    "name": "btn-run-pressed",
+    "file": "ui/btn-run-pressed.png",
+    "w": 164,
+    "h": 76,
+    "anchor": "bottom-center",
+    "group": "btn-run",
+    "frame": 1
+  },
+  {
+    "name": "btn-run-disabled",
+    "file": "ui/btn-run-disabled.png",
+    "w": 164,
+    "h": 76,
+    "anchor": "bottom-center",
+    "group": "btn-run",
+    "frame": 2
+  },
+  {
+    "name": "bubble-9slice",
+    "file": "ui/bubble-9slice.png",
+    "w": 100,
+    "h": 56,
+    "anchor": "bottom-center",
+    "group": "bubble-9slice",
+    "frame": 0
+  },
+  {
+    "name": "parchment-9slice",
+    "file": "ui/parchment-9slice.png",
+    "w": 116,
+    "h": 72,
+    "anchor": "bottom-center",
+    "group": "parchment-9slice",
+    "frame": 0
+  },
+  {
+    "name": "goal-chip-9slice",
+    "file": "ui/goal-chip-9slice.png",
+    "w": 100,
+    "h": 52,
+    "anchor": "bottom-center",
+    "group": "goal-chip-9slice",
+    "frame": 0
+  },
+  {
+    "name": "ribbon-elf-line",
+    "file": "ui/ribbon-elf-line.png",
+    "w": 436,
+    "h": 129,
+    "anchor": "bottom-center",
+    "group": "ribbon-elf-line",
+    "frame": 0
+  }
+]
